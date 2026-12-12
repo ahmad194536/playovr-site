@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OVR · Your football rating, earned on the pitch</title>
+<meta name="description" content="OVR is the UAE's community football app. Find pickup games, get rated by the players you play with, and build your OVR player card.">
+<meta property="og:title" content="OVR · Community football in the UAE">
+<meta property="og:description" content="Find games, get rated by your teammates, build your OVR card.">
+<meta property="og:image" content="https://playovr.app/img/card.jpg">
+<meta name="theme-color" content="#001F36">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E2B33A'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='22' text-anchor='middle' fill='%23001F36'%3EOVR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#00101D;--app:#001F36;--surface:#062B49;--line:#16426A;--ink:#EAF0F6;--mute:#8BA0B5;--gold:#E2B33A;--goldDeep:#BB8808;--goldSoft:#F6DC8C;--pitch:#1FB46B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--app);color:var(--ink);font-family:Poppins,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,20px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(0,31,54,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(22,66,106,.6)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.18em;color:var(--gold)}
+.mark b{background:var(--gold);color:var(--app);border-radius:9px;padding:5px 8px;font-size:13px;letter-spacing:0}
+.links{display:flex;gap:26px;font-size:14px;color:var(--mute)}
+.links a{text-decoration:none}.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,var(--gold),var(--goldDeep));color:#1B1300;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:13px;font-size:15px;border:0}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{padding:72px 0 40px;background:radial-gradient(ellipse at 75% 20%,rgba(226,179,58,.14),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(31,180,107,.10),transparent 50%)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.2em;font-size:12.5px;text-transform:uppercase}
+h1{font-size:clamp(38px,5.6vw,64px);line-height:1.03;letter-spacing:-.02em;font-weight:800;margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--mute);font-size:18px;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.soon{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--mute)}
+.pill i{font-style:normal;color:var(--pitch)}
+.phone{width:100%;max-width:300px;margin:0 auto;border-radius:38px;border:10px solid #0A2238;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px var(--line);overflow:hidden;background:var(--app)}
+.phone img{display:block;width:100%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:56px 0 0}
+.stats div{background:var(--surface);padding:22px 20px}
+.stats b{display:block;font-family:'Barlow Condensed';font-weight:800;font-size:40px;color:var(--gold);line-height:1}
+.stats span{color:var(--mute);font-size:13.5px}
+section{padding:84px 0}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:10px 0 14px}
+.sub{color:var(--mute);max-width:40em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+.num{font-family:'Barlow Condensed';font-weight:800;font-size:46px;color:var(--gold);line-height:1}
+.card h3{font-size:19px;margin:10px 0 6px}
+.card p{color:var(--mute);font-size:15px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.feature.flip .phone{order:-1}
+.ticks{list-style:none;margin-top:18px}
+.ticks li{padding:9px 0 9px 32px;position:relative;border-bottom:1px solid rgba(22,66,106,.6);color:var(--ink)}
+.ticks li:before{content:'';position:absolute;left:4px;top:15px;width:14px;height:14px;border-radius:4px;background:var(--gold)}
+.band{background:var(--bg)}
+.venues{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.venues .card h3{display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.08em;border-radius:999px;padding:3px 9px}
+.tag.g{background:rgba(31,180,107,.16);color:#4FE09A}.tag.b{background:rgba(120,170,220,.14);color:#A8CBEF}.tag.y{background:rgba(226,179,58,.16);color:var(--goldSoft)}
+.final{text-align:center}
+.final .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+@media (max-width:860px){
+  .hero .wrap,.feature{grid-template-columns:1fr}
+  .feature.flip .phone{order:0}
+  .steps,.venues{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .links{display:none}
+  .hero{padding-top:44px}
+  section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="mark" href="#"><b>OVR</b>OVR</a>
+  <div class="links"><a href="#how">How it works</a><a href="#players">Players</a><a href="#venues">Venues & academies</a></div>
+  <a class="btn" href="mailto:operations@playovr.app?subject=OVR%20early%20access">Get early access</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">UAE · Community football</div>
+    <h1>Your rating is <em>earned</em> on the pitch.</h1>
+    <p class="lead">OVR is the app for pickup football in the UAE. Find a game near you, play, and get rated by the people you actually played with. Your OVR card grows with every match.</p>
+    <div class="cta">
+      <a class="btn" href="mailto:operations@playovr.app?subject=OVR%20early%20access&body=Hi%20OVR%2C%20please%20add%20me%20to%20the%20early%20access%20list.%0AName%3A%0AArea%3A%0AMain%20position%3A">Join early access</a>
+      <a class="btn ghost" href="#venues">List your pitch</a>
+    </div>
+    <div class="soon"><span class="pill"><i>●</i> iPhone: early testing</span><span class="pill">App Store: coming soon</span><span class="pill">Android: coming soon</span></div>
+  </div>
+  <div class="phone"><img src="img/card.jpg" alt="An OVR player card with rating, position and six attributes" width="520"></div>
+</div>
+<div class="wrap"><div class="stats">
+  <div><b>4–10</b><span>Peer ratings after every match</span></div>
+  <div><b>3</b><span>Games to unlock your real OVR</span></div>
+  <div><b>7</b><span>Emirates covered</span></div>
+  <div><b>1</b><span>Tap to join a game</span></div>
+</div></div>
+</header>
+
+<section id="how"><div class="wrap">
+  <div class="eyebrow">How it works</div>
+  <h2>Find a game. Play. Get rated.</h2>
+  <p class="sub">No more "who's in?" messages. Games, teams and payments live in one place.</p>
+  <div class="steps">
+    <div class="card"><div class="num">01</div><h3>Join a game</h3><p>Browse open games across the UAE by area, time and format, or create your own at any pitch. Full game? Join the waiting list and move up automatically.</p></div>
+    <div class="card"><div class="num">02</div><h3>Fair teams, instantly</h3><p>OVR balances teams by rating and position, places keepers properly, and lets organisers pick kit colours and swap players in one tap.</p></div>
+    <div class="card"><div class="num">03</div><h3>Rate and get rated</h3><p>After the final whistle, players rate each other from 4 to 10, vote Man of the Match and log goals and assists. Your card updates.</p></div>
+  </div>
+</div></section>
+
+<section id="players" class="band"><div class="wrap feature">
+  <div>
+    <div class="eyebrow">For players</div>
+    <h2>A card that tells the truth about your game.</h2>
+    <p class="sub">Your OVR is built from ratings by real teammates and opponents, how often you play and the awards you win. Ratings from people who give everyone the same score count for less, so the number means something.</p>
+    <ul class="ticks">
+      <li>Main position plus your other positions</li>
+      <li>Man of the Match, goals and assists, approved by the organiser</li>
+      <li>Match history with wins, draws and losses</li>
+      <li>Share cards for your group chat</li>
+      <li>Apple Watch stats and heat maps: coming soon</li>
+    </ul>
+  </div>
+  <div class="phone"><img src="img/lobby.jpg" alt="A match lobby showing players, positions and payment status" width="520" loading="lazy"></div>
+</div></section>
+
+<section id="venues"><div class="wrap">
+  <div class="feature flip">
+    <div class="phone"><img src="img/pitch.jpg" alt="Venue sign-up screen with pitch dimensions drawn to scale" width="520" loading="lazy"></div>
+    <div>
+      <div class="eyebrow">For venues & academies</div>
+      <h2>Put your pitches on the map.</h2>
+      <p class="sub">Sign up yourself in a few minutes, straight from the app. Add every pitch with its real dimensions, surface and lights. No calls, no setup fees.</p>
+    </div>
+  </div>
+  <div class="venues">
+    <div class="card"><h3>Rental pitches <span class="tag g">BOOKABLE</span></h3><p>Fill empty slots with games organised on OVR, see who has paid at a glance, and get paid out monthly.</p></div>
+    <div class="card"><h3>Training grounds <span class="tag b">ACADEMY</span></h3><p>Club and academy grounds are listed with full pitch details without taking bookings, ready for scouting, trial days and academy-verified players.</p></div>
+    <div class="card"><h3>Both <span class="tag y">FLEXIBLE</span></h3><p>Academies that rent out pitches at certain times get both: an academy profile and bookable slots.</p></div>
+  </div>
+  <div class="cta"><a class="btn" href="mailto:operations@playovr.app?subject=List%20my%20venue%20on%20OVR&body=Venue%20or%20academy%20name%3A%0AArea%3A%0ANumber%20of%20pitches%3A%0AContact%20number%3A">Register your venue</a></div>
+</div></section>
+
+<section class="band final"><div class="wrap">
+  <div class="eyebrow">Launching in the UAE</div>
+  <h2>Be first on the pitch.</h2>
+  <p class="sub" style="margin:0 auto">OVR is in testing with football groups in Dubai. Get early access and help shape it.</p>
+  <div class="cta"><a class="btn" href="mailto:operations@playovr.app?subject=OVR%20early%20access">Join early access</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><span class="mark" style="display:inline-flex"><b>OVR</b></span> &nbsp;© 2026 OVR · Dubai, United Arab Emirates</div>
+  <div style="display:flex;gap:22px;flex-wrap:wrap"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:operations@playovr.app">operations@playovr.app</a></div>
+</div></footer>
+</body>
+</html>
